@@ -53,6 +53,11 @@ parser.add_argument(
     default=1,
     help="Number of parameter sets must match --probabilistic-file",
 )
+parser.add_argument(
+    "--output-variables-file",
+    default=None,
+    help="Optional JSON file with an 'output_variables' list that replaces the default output variables",
+)
 
 args = parser.parse_args()
 
@@ -88,15 +93,22 @@ with prob_file_fn.open() as fh:
     parsets = json.load(fh)
 parsets = [cfg["nml_allcfgs"] for cfg in parsets["configurations"]]
 
+# Default output variables, replaced by the optional output variables file (e.g. to add 'Sea Level Rise', which
+# requires an SLR-capable MAGICC7 binary)
+out_dynamic_vars = [
+    "Surface Air Temperature Change",
+    "Effective Radiative Forcing|Anthropogenic",
+    "Net Atmosphere to Land Flux|CO2",
+    "Atmospheric Concentrations|CO2",
+]
+if args.output_variables_file:
+    with Path(args.output_variables_file).open() as fh:
+        out_dynamic_vars = json.load(fh)["output_variables"]
+
 # Combine run cfgs
 common_cfg = {
     "endyear": endyear,
-    "out_dynamic_vars": [
-        "Surface Air Temperature Change",
-        "Effective Radiative Forcing|Anthropogenic",
-        "Net Atmosphere to Land Flux|CO2",
-        "Atmospheric Concentrations|CO2",
-    ],
+    "out_dynamic_vars": out_dynamic_vars,
     "out_ascii_binary": "BINARY",
     "out_binary_format": 2,
 }
