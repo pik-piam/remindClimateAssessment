@@ -28,3 +28,9 @@ So a variable has to appear in all three files, but usually under a different na
 2. Add the variable's report name to `<profile>_output_variables_report.json`. For a pass-through variable this is the raw token `X`. For a standard variable it is the openscm-runner name.
 3. Add a row to `<profile>_variable_definitions.csv` with the variable's final name and its unit.
 4. Check the result with a short end-to-end run.
+
+## Output variables for the iteration runs
+
+The MAGICC7 runs during the REMIND iterations (the interim run and the temperature impulse response) do not use `ca-clim`. They call `runOpenSCM.py`, which computes a small built-in set of variables. REMIND can replace that set with `climate_assessment_output_variables_file_iteration`, which is passed to `runOpenSCM.py` as `--output-variables-file`. The file has the same format as `<profile>_output_variables_report.json`, but uses openscm-runner names. When the key is left empty, the built-in set is used.
+
+- **`slr_output_variables_iteration.json`** is the built-in set plus `Sea Level Rise`, which REMIND needs for `cm_SLR = on`. It requires an SLR-capable MAGICC7 binary and parameter set.

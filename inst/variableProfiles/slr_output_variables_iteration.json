@@ -1,0 +1,9 @@
+{
+  "output_variables": [
+    "Surface Air Temperature Change",
+    "Effective Radiative Forcing|Anthropogenic",
+    "Net Atmosphere to Land Flux|CO2",
+    "Atmospheric Concentrations|CO2",
+    "Sea Level Rise"
+  ]
+}
