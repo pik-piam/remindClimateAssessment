@@ -1,13 +1,13 @@
 # Variable profiles
 
-The files in this directory are named profiles that let REMIND report a wider set of MAGICC7 output variables through `climate-assessment`, without changing any Python code. A profile is a set of three config files that are passed to the `ca-clim` command. REMIND turns a profile on by pointing three `climate_assessment_*` keys in its `default.cfg` at these files. When a key is left empty, the built-in AR6 default set is used. Two profiles ship today:
+The files in this directory are named profiles that let REMIND report a wider set of MAGICC7 output variables through `climate-assessment`, without changing any Python code. A profile is a set of three config files that are passed to the `ca-run-climate` command. REMIND turns a profile on by pointing three `climate_assessment_*` keys in its `default.cfg` at these files. When a key is left empty, the built-in AR6 default set is used. Two profiles ship today:
 
 - **`pbo`** adds ocean-surface pCO2 (`PCO2S_CONC`) and equivalent effective stratospheric chlorine (`EESC_CONC`) on top of the AR6 default set. It works with a standard MAGICC7 build.
 - **`slr`** adds a sea-level-rise breakdown. It only works with a purpose-built, SLR-capable MAGICC7 version and a matching parameter set. A standard MAGICC7 build does not compute these variables.
 
 ## The three files and where each enters the pipeline
 
-The pipeline runs `ca-clim`, which drives openscm-runner, then pymagicc, then the MAGICC7 binary, and reads the results back up the same chain. `ca-clim` reads each profile file through one command-line flag, but each file takes effect at a different point:
+The pipeline runs `ca-run-climate`, which drives openscm-runner, then pymagicc, then the MAGICC7 binary, and reads the results back up the same chain. `ca-run-climate` reads each profile file through one command-line flag, but each file takes effect at a different point:
 
 | File | Passed via | Where it takes effect | Names it uses |
 |---|---|---|---|
@@ -31,6 +31,6 @@ So a variable has to appear in all three files, but usually under a different na
 
 ## Output variables for the iteration runs
 
-The MAGICC7 runs during the REMIND iterations (the interim run and the temperature impulse response) do not use `ca-clim`. They call `runOpenSCM.py`, which computes a small built-in set of variables. REMIND can replace that set with `climate_assessment_output_variables_file_iteration`, which is passed to `runOpenSCM.py` as `--output-variables-file`. The file has the same format as `<profile>_output_variables_report.json`, but uses openscm-runner names. When the key is left empty, the built-in set is used.
+The MAGICC7 runs during the REMIND iterations (the interim run and the temperature impulse response) do not use `ca-run-climate`. They call `runOpenSCM.py`, which computes a small built-in set of variables. REMIND can replace that set with `climate_assessment_output_variables_file_iteration`, which is passed to `runOpenSCM.py` as `--output-variables-file`. The file has the same format as `<profile>_output_variables_report.json`, but uses openscm-runner names. When the key is left empty, the built-in set is used.
 
 - **`slr_output_variables_iteration.json`** is the built-in set plus `Sea Level Rise`, which REMIND needs for `cm_SLR = on`. It requires an SLR-capable MAGICC7 binary and parameter set.
