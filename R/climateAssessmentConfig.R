@@ -78,6 +78,8 @@ climateAssessmentConfig <- function(outputDir, mode) {
   #   climate_assessment_magicc_extra_config       -> MAGICC out_dynamic_vars (JSON, --magicc-extra-config)
   #   climate_assessment_output_variables_file     -> requested emulator variables (JSON, --output-variables-file)
   #   climate_assessment_variable_definitions_file -> post-processing name/unit table (CSV, --variable-definitions-file)
+  # Iteration and impulse runs (runOpenSCM.py) take their output variables from
+  # climate_assessment_output_variables_file_iteration instead, e.g. to couple 'Sea Level Rise' to REMIND
   # Treat both an absent key (NULL) and an empty string as "not set" -> use built-in default
   isSet <- function(x) !is.null(x) && length(x) == 1 && nzchar(x)
   cfg$magiccExtraConfig <- if (isSet(runConfig$climate_assessment_magicc_extra_config)) {
@@ -85,8 +87,13 @@ climateAssessmentConfig <- function(outputDir, mode) {
   } else {
     NULL
   }
-  cfg$outputVariablesFile <- if (isSet(runConfig$climate_assessment_output_variables_file)) {
-    normalizePath(runConfig$climate_assessment_output_variables_file, mustWork = TRUE)
+  outputVariablesFile <- if (mode == "report") {
+    runConfig$climate_assessment_output_variables_file
+  } else {
+    runConfig$climate_assessment_output_variables_file_iteration
+  }
+  cfg$outputVariablesFile <- if (isSet(outputVariablesFile)) {
+    normalizePath(outputVariablesFile, mustWork = TRUE)
   } else {
     NULL
   }

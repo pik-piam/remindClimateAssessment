@@ -11,3 +11,6 @@
 ^\.Rproj\.user$
 ^\.claude$
 ^_pkgdown\.yml$
+^CODE_STYLE\.md$
+^CLAUDE.md$
+^AGENTS.md$
